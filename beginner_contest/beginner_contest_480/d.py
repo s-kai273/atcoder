@@ -1,23 +1,33 @@
+import bisect
+
 n, q = map(int, input().split())
 a_list = list(map(int, input().split()))
 
-b_list = list()
+a_sum_list = [0]
+block_sum_list = [0]
+cur_sum = 0
 for i in range(n):
-    b_list.extend(a_list[: i + 1])
+    cur_sum += a_list[i]
+    a_sum_list.append(cur_sum)
+    block_sum_list.append(block_sum_list[-1] + cur_sum)
 
-b_sum_list = list()
-for i in range(len(b_list)):
-    if i == 0:
-        b_sum_list.append(b_list[i])
-    else:
-        b_sum_list.append(b_sum_list[i - 1] + b_list[i])
+x_list = [0, 1]
+d = 1
+for _ in range(n - 1):
+    x_list.append(x_list[-1] + d)
+    d += 1
 
 for _ in range(q):
     l, r = map(int, input().split())
-    il, ir = 0, 0
-    for i in range(n):
+    lxi = bisect.bisect_right(x_list, l) - 1
+    lx = x_list[lxi]
+    lyi = l - lx + 1
 
-    if l == 1:
-        print(b_sum_list[r - 1])
-    else:
-        print(b_sum_list[r - 1] - b_sum_list[l - 2])
+    rxi = bisect.bisect_right(x_list, r) - 1
+    rx = x_list[rxi]
+    ryi = r - rx + 1
+
+    print(
+        (block_sum_list[rxi - 1] + a_sum_list[ryi])
+        - (block_sum_list[lxi - 1] + a_sum_list[lyi - 1])
+    )
