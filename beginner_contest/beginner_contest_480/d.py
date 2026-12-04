@@ -8,9 +8,6 @@ a_sum_list = list(accumulate(a_list, initial=0))
 block_sum_list = list(accumulate(a_sum_list[1:], initial=0))
 x_list = [0] + list(accumulate(range(1, n), initial=1))
 
-print(a_sum_list)
-print(block_sum_list)
-print(x_list)
 for _ in range(q):
     l, r = map(int, input().split())
     lxi = bisect.bisect_right(x_list, l) - 1
