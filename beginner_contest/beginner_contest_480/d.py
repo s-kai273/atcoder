@@ -1,22 +1,16 @@
 import bisect
+from itertools import accumulate
 
 n, q = map(int, input().split())
 a_list = list(map(int, input().split()))
 
-a_sum_list = [0]
-block_sum_list = [0]
-cur_sum = 0
-for i in range(n):
-    cur_sum += a_list[i]
-    a_sum_list.append(cur_sum)
-    block_sum_list.append(block_sum_list[-1] + cur_sum)
+a_sum_list = list(accumulate(a_list, initial=0))
+block_sum_list = list(accumulate(a_sum_list[1:], initial=0))
+x_list = [0] + list(accumulate(range(1, n), initial=1))
 
-x_list = [0, 1]
-d = 1
-for _ in range(n - 1):
-    x_list.append(x_list[-1] + d)
-    d += 1
-
+print(a_sum_list)
+print(block_sum_list)
+print(x_list)
 for _ in range(q):
     l, r = map(int, input().split())
     lxi = bisect.bisect_right(x_list, l) - 1
