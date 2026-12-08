@@ -1,22 +1,14 @@
-from itertools import permutations
+from more_itertools import distinct_permutations
 
 n, k = map(int, input().split())
 s = input()
 
 count = 0
-verified = set()
 
-for cur_s in permutations(s, n):
-    if cur_s in verified:
-        continue
-    verified.add(cur_s)
+for cur_s in distinct_permutations(s, n):
     for i in range(n - k + 1):
-        palindrome = True
-        for j in range(k // 2):
-            if cur_s[i + j] != cur_s[i + k - 1 - j]:
-                palindrome = False
-                break
-        if palindrome:
+        ts = cur_s[i : i + k]
+        if ts == ts[::-1]:
             break
     else:
         count += 1
