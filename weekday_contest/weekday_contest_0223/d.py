@@ -10,27 +10,18 @@ a, b = 1, 0
 for i in range(q):
     query = list(map(int, input().split()))
     if query[0] == 1:
-        x = a * (query[1] - b)
-        heapq.heappush(min_heap, (x, i))
-        heapq.heappush(max_heap, (-x, i))
+        v = a * (query[1] - b)
+        heapq.heappush(min_heap, (v, i))
+        heapq.heappush(max_heap, (-v, i))
     elif query[0] == 2:
         a *= -1
         b = 2 * query[1] - b
     else:
-        x = None
-        index = None
-        if a == 1:
-            while True:
-                x, index = heapq.heappop(min_heap)
-                if (x, index) not in popped:
-                    break
-        else:
-            while True:
-                x, index = heapq.heappop(max_heap)
-                x *= -1
-                if (x, index) not in popped:
-                    break
-        popped.add((x, index))
-        popped.add((-x, index))
+        heap = min_heap if a == 1 else max_heap
+        while heap[0][1] in popped:
+            heapq.heappop(heap)
 
-        print(a * x + b)
+        v, index = heapq.heappop(heap)
+        popped.add(index)
+
+        print(v + b)
