@@ -22,8 +22,6 @@ else:
         answer *= factorial(s_dict[s])
 
     for i in range(1, len(s_keys)):
-        count_diff = format(s_keys[i], "b").count("1") - format(
-            s_keys[i - 1], "b"
-        ).count("1")
-        answer *= factorial(count_diff)
+        diff = (s_keys[i] ^ s_keys[i - 1]).bit_count()
+        answer *= factorial(diff)
     print(answer % 998244353)
