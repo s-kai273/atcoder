@@ -1,55 +1,44 @@
-from collections import deque
+import sys
+
+sys.setrecursionlimit(10**6)
+
+MOD = 998244353
 
 n = int(input())
-a_list = list(map(int, input().split()))
+a = list(map(int, input().split()))
 
-graph = [list() for _ in range(n)]
+graph = [[] for _ in range(n)]
 
 for _ in range(n - 1):
     u, v = map(int, input().split())
-    graph[u - 1].append(v - 1)
-    graph[v - 1].append(u - 1)
+    u -= 1
+    v -= 1
+    graph[u].append(v)
+    graph[v].append(u)
 
-start_p_list = list()
-visited = set()
-queue = deque([0])
 
-while queue:
-    cur = queue.popleft()
-    visited.add(cur)
-    if len(graph[cur]) == 1:
-        start_p_list.append(cur)
-    for p in graph[cur]:
-        if p not in visited:
-            queue.append(p)
+def dfs(v, parent):
+    dp = [0, 0, 0]
+    dp[a[v]] = 1
 
-answer = 1
-cur_count = 0
-visited = set()
+    for u in graph[v]:
+        if u == parent:
+            continue
 
-for sp in start_p_list:
-    if sp in visited:
-        continue
-    cur = sp
-    while cur_count <= 2:
-        if a_list[cur] == 1 and cur_count == 2:
-            cur_count = 0
-            break
-        visited.add(cur)
-        if a_list[cur] == 1:
-            cur_count += 1
-        elif cur_count == 2:
-            answer *= 2
-        i = 0
-        while graph[cur][i] in visited:
-            i += 1
-            if i == len(graph[cur]):
-                if cur_count < 2:
-                    answer = 0
-                i = -1
-                break
-        if i == -1:
-            break
-        cur = graph[cur][i]
+        child = dfs(u, v)
+        ndp = [0, 0, 0]
 
-print(answer)
+        for i in range(3):
+            for j in range(3):
+                patterns = dp[i] * child[j]
+                if j == 2:
+                    ndp[i] += patterns
+                if i + j <= 2:
+                    ndp[i + j] += patterns
+
+        dp = [x % MOD for x in ndp]
+
+    return dp
+
+
+print(dfs(0, -1)[2])
