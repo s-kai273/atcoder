@@ -1,26 +1,31 @@
+from collections import deque
+
 n = int(input())
-ab_list = list()
+ab = [tuple(map(int, input().split())) for _ in range(n)]
 
-for _ in range(n):
-    a, b = map(int, input().split())
-    ab_list.append((a, b))
+max_q = deque()
+min_q = deque()
 
-si, ei = 0, 1
-answer = n
-cur_interval = [ab_list[0][0], ab_list[0][1]]
+left = 0
+answer = 0
 
-while ei < n:
-    a, b = ab_list[ei]
-    within_range = cur_interval[0] <= b and a <= cur_interval[1]
-    if within_range:
-        cur_interval[0] = max(cur_interval[0], ab_list[ei][0])
-        cur_interval[1] = min(cur_interval[1], ab_list[ei][1])
-        ei += 1
-    if not within_range or ei == n:
-        c = ei - si
-        answer += (c - 1) * c // 2
-        si += 1
-        if si < n:
-            cur_interval = [ab_list[si][0], ab_list[si][1]]
+for right, (a, b) in enumerate(ab):
+    while max_q and ab[max_q[-1]][0] <= a:
+        max_q.pop()
+    max_q.append(right)
+
+    while min_q and ab[min_q[-1]][1] >= b:
+        min_q.pop()
+    min_q.append(right)
+
+    while ab[max_q[0]][0] > ab[min_q[0]][1]:
+        if max_q[0] == left:
+            max_q.popleft()
+        if min_q[0] == left:
+            min_q.popleft()
+
+        left += 1
+
+    answer += right - left + 1
 
 print(answer)
