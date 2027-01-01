@@ -1,5 +1,4 @@
 a = int(input())
-b, c = [int(x) for x in input().split()]
+b, c = map(int, input().split())
 s = input()
-
-print("{} {}".format(a + b + c, s))
+print(f"{a + b + c} {s}")
