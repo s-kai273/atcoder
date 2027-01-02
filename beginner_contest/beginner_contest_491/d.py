@@ -13,8 +13,14 @@ for a in a_list:
 
 a_sum = sum(a_list)
 x_sum = 0
+
+k = 0
+base = 0
+
 for _ in range(q):
     x = int(input())
     x_sum += x
-    i = bisect.bisect_right(a_list, -x_sum) - 1
-    print(a_sum - ps_list[i + 1] + x_sum * (n - i - 1))
+
+    base = max(base + x, 0)
+    k = max(k, bisect.bisect_right(a_list, -x_sum))
+    print(k * base + a_sum - ps_list[k] + x_sum * (n - k))
